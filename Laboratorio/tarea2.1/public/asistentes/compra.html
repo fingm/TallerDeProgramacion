@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Principal</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body>
+	<nav class="navbar border-bottom border-body c2">
+	  <div class="container-fluid">
+	    <div class="col-sm-3 text-light d-flex align-items-center">
+	      <h2 class="m-0">
+	        <a class="sinSubrayado text-light negrita" href="index.html">Eventos Uy</a>
+	      </h2>
+	    </div>
+	    <div class="col-6">
+	      <form class="d-flex" role="search">
+	        <input class="form-control me-2" type="search" placeholder="Ciudad, Evento, Edición" aria-label="Search">
+	        <button class="btn btn-outline-light btn-sm" type="submit">Búsqueda</button>
+	      </form>
+	    </div>
+	    <div class="col-3 d-flex justify-content-end">
+	      <div class="btn-group">
+	        <a href="consultaDeAsistente.html" class="d-flex align-items-center text-light barra text-decoration-none px-2">
+	          <img src="../img/Usuarios/IMG-US01.jpg" class="rounded-circle img-fluid me-2" alt="Imagen no disponible" width="40" height="40">
+	          <span class="menu">Ana Torres</span>
+	        </a>
+	        <button type="button" class="btn btn-sm btn-outline-light dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false">
+	        </button>
+	        <ul class="dropdown-menu dropdown-menu-end c2">
+	          <li><a class="dropdown-item text-light" href="modificarDatosAsistente.html">Editar Perfil</a></li>
+	          <li><a class="dropdown-item text-light" href="../visitantes/index.html">Cerrar Sesión</a></li>
+	        </ul>
+	      </div>
+	    </div>
+	  </div>
+	</nav>
+     <div class="container mt-3 text-center ">
+      <div class="row justify-content-md-center">
+      	<div class="col col-lg-5 fondosuave rt rb">
+			<div class="row text-center c2 cLetraRelleno  rts">
+				<h5 class="negrita">Compra de entrada</h5>
+			</div>
+			<form id="formUsuario" class="needs-validation" novalidate>
+
+				<div class="row text-start" id="usuario">
+				  <div class="mb-3">
+				    <label for="nickname" class="altaUsuLetra text-start">Evento:</label>
+				    <select  class="form-select" id="evento" aria-describedby="emailHelp" name="evento">
+						 <option value="volvo"><div class="row text-start negrita mt-3 ms-1" style="Font-size:20px;">
+			    		<a class="mid sinSubrayado" href="vuelos.html">
+			    		<img src="../img/Ediciones/monCom24Ed.jpg" class="imgorigin rounded img-fluid" alt="Imagen no disponible" width="120" height="120" style="display: block; margin: 0 auto;">  
+			    			</a>
+			    		<a class="sinSubrayado" href="vuelos.html", style="text-align: center;"> Montevideo Comics 2024 </a>
+							</div>
+						</option>
+    					<option value="saab">Saab</option>
+					</select>
+				    <label for="nombre" class="altaUsuLetra  text-start">Edicion:</label>
+
+									    <div class="accordion" id="accordionExample">
+			<div class="accordion-item">
+				<h2 class="accordion-header" id="headingOne">
+				<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+					Maraton de Montevideo 2024
+				</button>
+				</h2>
+				<div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+				<div class="accordion-body">
+					<div class="row">
+			  			<div class=" col-4  ">
+			  				<img src="../img/Ediciones/IMG-EDEV03.jpeg" class="imgorigin rounded float-start img-fluid bordes" alt="Imagen no disponible" width="230" height="220">
+			  			</div>
+			  			<div class="col">
+			  				<h3 class="fuente1 resptext negrita ">Maraton de Montevideo 2024 </h3>
+			  			</div>
+			  		</div>
+			  		<div class="row mt-4">
+			  		    <p class=" lh-1"><span class="negrita fuente1 ajustarTexto"> Sigla:</span><span class="ajustarTexto"> MARATON24</span> </p>
+			  			<p class=" lh-1"><span class="negrita fuente1 ajustarTexto"> Ciudad: </span><span class="ajustarTexto"> Montevideo</span> </p>
+			  			<p  class="lh-1"><span class="negrita fuente1 ajustarTexto"> Pais: </span><span class="ajustarTexto">Uruguay</span></p>
+			  			<p class=" lh-1"><span class="negrita fuente1 ajustarTexto"> Fecha de inicio: </span><span class="ajustarTexto">14/09/2024</span> </p>
+			  			<p  class="lh-1"><span class="negrita fuente1 ajustarTexto"> Fecha de fin: </span><span class="ajustarTexto">14/09/2024</span></p>
+					  	<p  class="lh-1"><span class="negrita fuente1 ajustarTexto"> Fecha de alta: </span><span class="ajustarTexto">21/04/2024 </span></p>
+				  		<p  class="lh-1"><span class="negrita fuente1 ajustarTexto"> Categorias: </span><span class="ajustarTexto">Deporte, salud.</span></p>
+					</div>
+					<label for="email" class="altaUsuLetra text-start">Tipo de registro:</label>
+						<select  class="form-select" id="tipoRegistro" aria-describedby="emailHelp" name="tipoRegistro">
+							<option value="Estudiante">Corredor 21K</option>
+						</select>			
+						 <label for="contra" class="altaUsuLetra">Costo:</label>
+				    	<input type="text" class="form-control" id="costo" aria-describedby="emailHelp" name="costo" readonly>
+						<button type="submit" class="btn mt-4 btn-primary me-md-2 c2 btn-sm negrita fuente1" value="Maraton de Montevideo 2024">Realizar compra</button> 
+					</div>
+					
+				</div>
+				<div class="accordion-item">
+						<h2 class="accordion-header" id="headingDos">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDos" aria-expanded="false" aria-controls="collapseDps">
+							 Tecnología Punta del Este 2026 
+						</button>
+						</h2>
+						<div id="collapseDos" class="accordion-collapse collapse" aria-labelledby="headingDos" data-bs-parent="#accordionExample">
+						<div class="accordion-body">
+							<div class="row">
+								<div class=" col-4 ">
+									<img src="../img/Ediciones/IMG-EDEV08.jpeg" class="imgorigin rounded float-start img-fluid bordes" alt="Imagen no disponible" width="230" height="220">
+								</div>
+								<div class="col">
+									<h3 class="fuente1 resptext negrita "> Tecnología Punta del Este 2026 </h3>
+								</div>
+							</div>
+							<div class="row mt-4">
+								<p class=" lh-1"><span class="negrita fuente1 ajustarTexto"> Sigla:</span><span class="ajustarTexto"> CONFTECH26 </span> </p>
+								<p class=" lh-1"><span class="negrita fuente1 ajustarTexto"> Ciudad: </span><span class="ajustarTexto"> Punta del Este </span> </p>
+								<p  class="lh-1"><span class="negrita fuente1 ajustarTexto"> Pais: </span><span class="ajustarTexto">Uruguay</span></p>
+								<p class=" lh-1"><span class="negrita fuente1 ajustarTexto"> Fecha de inicio: </span><span class="ajustarTexto">06/04/2026</span> </p>
+								<p  class="lh-1"><span class="negrita fuente1 ajustarTexto"> Fecha de fin: </span><span class="ajustarTexto">10/04/2026</span></p>
+								<p  class="lh-1"><span class="negrita fuente1 ajustarTexto"> Fecha de alta: </span><span class="ajustarTexto">01/08/2025 </span></p>
+								<p  class="lh-1"><span class="negrita fuente1 ajustarTexto"> Categorias: </span><span class="ajustarTexto">Tecnología, innovación.</span></p>
+							</div>	
+							<label for="email" class="altaUsuLetra text-start">Tipo de registro:</label>
+							<select  class="form-select" id="tipoRegistro" aria-describedby="emailHelp" name="tipoRegistro">
+								<option value="Estudiante">Estudiante</option>
+							</select>			
+								<label for="contra" class="altaUsuLetra">Costo:</label>
+							<input type="text" class="form-control" id="costo" aria-describedby="emailHelp" name="costo" readonly>
+							<button type="submit" class="btn mt-4 btn-primary me-md-2 c2 btn-sm negrita fuente1" value="Tecnología Punta del Este 2026">Realizar compra</button> 				
+						</div>
+					</div> <!-- Fin de item de arcord-->
+				<div class="accordion-item">
+						<h2 class="accordion-header" id="headingThree">
+						<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+							Web Summit 2026
+						</button>
+						</h2>
+						<div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordionExample">
+						<div class="accordion-body">
+						<div class="row">
+			  			<div class="col-4 ">
+			  				<img src="../img/Ediciones/IMG-EDEV10.jpeg" class="imgorigin rounded float-start img-fluid bordes" alt="Imagen no disponible" width="230" height="220">
+			  			</div>
+			  			<div class="col">
+			  				<h3 class="fuente1 resptext negrita ">Web Summit 2026 </h3>
+			  			</div>
+	
+			  		</div>
+			  		<div class="row mt-4">
+			  		    <p class=" lh-1"><span class="negrita fuente1 ajustarTexto"> Sigla:</span><span class="ajustarTexto"> WS26</span> </p>
+			  			<p class=" lh-1"><span class="negrita fuente1 ajustarTexto"> Ciudad: </span><span class="ajustarTexto"> Lisboa</span> </p>
+			  			<p  class="lh-1"><span class="negrita fuente1 ajustarTexto"> Pais: </span><span class="ajustarTexto">Portugal</span></p>
+			  			<p class=" lh-1"><span class="negrita fuente1 ajustarTexto"> Fecha de inicio: </span><span class="ajustarTexto">13/01/2026</span> </p>
+			  			<p  class="lh-1"><span class="negrita fuente1 ajustarTexto"> Fecha de fin: </span><span class="ajustarTexto">01/02/2026</span></p>
+					  	<p  class="lh-1"><span class="negrita fuente1 ajustarTexto"> Fecha de alta: </span><span class="ajustarTexto">04/06/2025 </span></p>
+				  		<p  class="lh-1"><span class="negrita fuente1 ajustarTexto"> Categorias: </span><span class="ajustarTexto">Tecnología, innovación.</span></p>
+				  	</div>
+					<label for="email" class="altaUsuLetra text-start">Tipo de registro:</label>
+							<select  class="form-select" id="tipoRegistro" aria-describedby="emailHelp" name="tipoRegistro">
+								<option value="Estudiante">Estudiante</option>
+							</select>			
+								<label for="contra" class="altaUsuLetra">Costo:</label>
+							<input type="text" class="form-control" id="costo" aria-describedby="emailHelp" name="costo" readonly>
+							<button type="submit" class="btn mt-4 btn-primary me-md-2 c2 btn-sm negrita fuente1" value="Tecnología Punta del Este 2026">Realizar compra</button> 				
+						</div>
+						</div>
+					</div> <!-- Fin de item de arcord-->
+			</div>
+			
+			</div>
+
+
+				    
+				   
+				    
+				 	<label for="contrabis" class="altaUsuLetra">Cupon:</label>
+				    <input type="text" class="form-control" id="cupon" aria-describedby="emailHelp" name="cupon">   
+				   
+				    
+				  </div>		
+			
+				  <div class="col-6 align-self-center">
+						&nbsp
+			      </div>        
+     			</div>
+			</form>
+			</div>
+     	  </div>
+     </div>
+
+<script type="text/javascript"> 
+
+
+//Ejemplo de JavaScript inicial para deshabilitar el envío de formularios si hay campos no válidos
+(function () {
+  'use strict';
+
+  // Obtener todos los formularios a los que queremos aplicar estilos de validación de Bootstrap personalizados
+  var forms = document.querySelectorAll('.needs-validation');
+
+  // formulario
+  const form = document.getElementById('formUsuario');
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault(); // Evita que el formulario se envíe
+    window.location.href = 'index.html';
+  });
+
+})();
+	
+
+</script>
+
+<script src="../js/bootstrap.bundle.js"></script>
+
+</body>
+</html>

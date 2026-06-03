@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Alta de Edicion de Evento</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body>
+	<nav class="navbar border-bottom border-body c2">
+	  <div class="container-fluid">
+	    <div class="col-sm-3 text-light d-flex align-items-center">
+	      <h2 class="m-0">
+	        <a class="sinSubrayado text-light negrita" href="index.html">Eventos Uy</a>
+	      </h2>
+	    </div>
+	    <div class="col-6">
+	      <form class="d-flex" role="search">
+	        <input class="form-control me-2" type="search" placeholder="Ciudad, Evento, Edición" aria-label="Search">
+	        <button class="btn btn-outline-light btn-sm" type="submit">Búsqueda</button>
+	      </form>
+	    </div>
+	    <div class="col-3 d-flex justify-content-end">
+	      <div class="btn-group">
+	        <a href="consultaDeOrganizador.html" class="d-flex align-items-center text-light barra text-decoration-none px-2">
+	          <img src="../img/Usuarios/IMG-US04.jpeg" class="rounded-circle img-fluid me-2" alt="Imagen no disponible" width="40" height="40">
+	          <span class="menu">Mis Eventos</span>
+	        </a>
+	        <button type="button" class="btn btn-sm btn-outline-light dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false">
+	        </button>
+	        <ul class="dropdown-menu dropdown-menu-end c2">
+	          <li><a class="dropdown-item text-light" href="modificarUsuarioOrganizador.html">Editar Perfil</a></li>
+	          <li><a class="dropdown-item text-light" href="../visitantes/index.html">Cerrar Sesión</a></li>
+	        </ul>
+	      </div>
+	    </div>
+	  </div>
+	</nav>
+	<div class="container mt-3 mb-3 text-center">
+	  <div class="row justify-content-md-center">
+	    <div class="col col-lg-6 fondosuave rt rb">
+	      <div class="row text-center c2 cLetraRelleno rts">
+	        <h5 class="negrita">Alta de Edición de Evento</h5>
+	      </div>
+	
+	      <form id="formEdicion" class="needs-validation" novalidate>
+	        <div class="mb-3 text-start">
+			  <label for="evento" class="altaUsuLetra">Evento:</label>
+			  <select class="form-select" id="Evento" name="Evento" required>
+	            <option selected disabled value="">Seleccione un evento</option>
+	            <option value="1">Maratón de Montevideo</option>
+	            <option value="2">Conferencia de tecnología</option>
+	          </select>
+			</div>
+
+	        <div class="mb-3 text-start">
+	          <label for="nombreEdicion" class="altaUsuLetra">Nombre de la edición:</label>
+	          <input type="text" class="form-control" id="nombreEdicion" name="nombreEdicion" required>
+	          <div class="invalid-feedback">Ingrese un nombre válido.</div>
+	
+	          <label for="sigla" class="altaUsuLetra">Sigla:</label>
+	          <input type="text" class="form-control" id="sigla" name="sigla" required>
+	          <div class="invalid-feedback">Ingrese una sigla.</div>
+	
+	          <label for="ciudad" class="altaUsuLetra">Ciudad:</label>
+	          <select class="form-select" id="ciudad" name="ciudad" required>
+	            <option selected disabled value="">Seleccione una ciudad</option>
+	            <option value="1">Ciudad, Pais 1</option>
+	            <option value="2">Ciudad, Pais 2</option>
+	            <option value="3">Ciudad, Pais 3</option>
+	          </select>
+	          <div class="invalid-feedback">Ingrese una ciudad.</div>
+	
+	          <label for="fechaInicio" class="altaUsuLetra">Fecha de inicio:</label>
+	          <input type="date" class="form-control" id="fechaInicio" name="fechaInicio" required>
+	          <div class="invalid-feedback">Ingrese la fecha de inicio.</div>
+	
+	          <label for="fechaFin" class="altaUsuLetra">Fecha de fin:</label>
+	          <input type="date" class="form-control" id="fechaFin" name="fechaFin" required>
+	          <div class="invalid-feedback">Ingrese la fecha de fin.</div>
+	
+	          <label for="imagenEdicion" class="altaUsuLetra">Imagen:</label>
+	          <input class="form-control form-control-sm" id="imagenEdicion" type="file" name="imagenEdicion">
+	        </div>
+	
+	        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-3">
+	          <button type="submit" class="btn btn-primary me-md-2 mb-2 c2 btn-sm negrita fuente1">Confirmar</button>
+	        </div>
+	      </form>
+	    </div>
+	  </div>
+	</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // referencias a elementos
+  const form = document.getElementById('formEdicion');
+  const nombreInput = form.elements['nombreEdicion'];
+  const fechaInicioInput = form.elements['fechaInicio'];
+  const fechaFinInput = form.elements['fechaFin'];
+
+  // simulacion (la lista real vendrá de la logica)
+  const nombresOcupados = ["Edicion 1", "Edicion 2", "Edicion 3"];
+
+  // validaciones
+  function validateNombre() {
+    const val = (nombreInput.value || '').trim();
+
+    // si está vacío, dejamos que el required nativo gestione el error (limpiamos customValidity)
+    if (!val) {
+      nombreInput.setCustomValidity('');
+      return;
+    }
+
+    // si existe en la lista de nombres, marcamos error custom
+    if (nombresOcupados.includes(val)) {
+      nombreInput.setCustomValidity('El nombre de la edición ya está en uso');
+    } else {
+      nombreInput.setCustomValidity('');
+    }
+  }
+
+  function validateFechas() {
+    const inicio = fechaInicioInput.valueAsDate;
+    const fin = fechaFinInput.valueAsDate;
+
+    // si falta alguna fecha, dejamos que required de html gestione el problema
+    if (!inicio || !fin) {
+      fechaFinInput.setCustomValidity('');
+      return;
+    }
+
+    // si fin < inicio, ponemos un custom error en el campo fechaFin
+    if (fin < inicio) {
+      fechaFinInput.setCustomValidity('La fecha de fin no puede ser anterior a la fecha de inicio');
+    } else {
+      fechaFinInput.setCustomValidity('');
+    }
+  }
+
+  // validación en tiempo real
+  nombreInput.addEventListener('input', () => {
+    validateNombre();
+    nombreInput.reportValidity();
+  });
+  fechaInicioInput.addEventListener('change', validateFechas);
+  fechaFinInput.addEventListener('change', validateFechas);
+
+  // submit handler integrado con Bootstrap validation
+  form.addEventListener('submit', function (event) {
+    event.preventDefault(); // manejamos el envío por JS
+
+    // correr validaciones antes de enviar el formulario
+    validateNombre();
+    validateFechas();
+
+    // mostrar estilos de Bootstrap (muestra invalid-feedback / valid-feedback)
+    form.classList.add('was-validated');
+
+    // ahora checkValidity() considera los errores custom (setCustomValidity)
+    if (!form.checkValidity()) {
+      const firstInvalid = form.querySelector(':invalid');
+      if (firstInvalid) firstInvalid.focus();
+      return; // no seguimos con el envío
+    }
+
+    // aca va el envío al servidor, por ahora simulamos éxito
+
+    window.location.href = 'index.html';
+  });
+})();
+</script>
+
+
+<script src="../js/bootstrap.bundle.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Principal</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body>
+	<nav class="navbar border-bottom border-body c2">
+	  <div class="container-fluid">
+	    <div class="col-sm-3 text-light d-flex align-items-center">
+	      <h2 class="m-0">
+	        <a class="sinSubrayado text-light negrita" href="index.html">Eventos Uy</a>
+	      </h2>
+	    </div>
+	    <div class="col-6">
+	      <form class="d-flex" role="search">
+	        <input class="form-control me-2" type="search" placeholder="Ciudad, Evento, Edición" aria-label="Search">
+	        <button class="btn btn-outline-light btn-sm" type="submit">Búsqueda</button>
+	      </form>
+	    </div>
+	    <div class="col-3 d-flex justify-content-end">
+	      <div class="btn-group">
+	        <a href="consultaDeOrganizador.html" class="d-flex align-items-center text-light barra text-decoration-none px-2">
+	          <img src="../img/Usuarios/IMG-US04.jpeg" class="rounded-circle img-fluid me-2" alt="Imagen no disponible" width="40" height="40">
+	          <span class="menu">Mis Eventos</span>
+	        </a>
+	        <button type="button" class="btn btn-sm btn-outline-light dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false">
+	        </button>
+	        <ul class="dropdown-menu dropdown-menu-end c2">
+	          <li><a class="dropdown-item text-light" href="modificarUsuarioOrganizador.html">Editar Perfil</a></li>
+	          <li><a class="dropdown-item text-light" href="../visitantes/index.html">Cerrar Sesión</a></li>
+	        </ul>
+	      </div>
+	    </div>
+	  </div>
+	</nav>
+     <div class="container mt-3 text-center ">
+      <div class="row justify-content-md-center">
+      	<div class="col col-lg-5 fondosuave rt rb">
+			<div class="row text-center c2 cLetraRelleno  rts">
+				<h5 class="negrita">Modificar Datos</h5>
+			</div>
+			<form id="formUsuario" class="needs-validation" novalidate>
+				<div class="row text-start" id="usuario">
+				  <div class="mb-3">
+				    <label for="nombre" class="altaUsuLetra  text-start">Nombre:</label>
+				    <input type="text" class="form-control" id="nombre" aria-describedby="emailHelp" name="nombre" required>
+				    <div class="invalid-feedback">
+				        Por favor, ingrese un nombre.
+				    </div>
+				    <label for="contra" class="altaUsuLetra">Contraseña:</label>
+				    <input type="password" class="form-control" id="contra" aria-describedby="emailHelp" name="contra" required>
+				    <div class="invalid-feedback">
+				        Por favor, ingrese una contraseña.
+				    </div>
+				 	<label for="contrabis" class="altaUsuLetra">Repetir contraseña:</label>
+				    <input type="password" class="form-control" id="contrabis" aria-describedby="emailHelp" name="contrabis" required>   
+				    <div class="invalid-feedback">
+				        Por favor,repita la contraseña.
+				    </div>
+				    <label for="formFileSm" class="altaUsuLetra">Imagen de perfil:</label>
+					<input class="form-control form-control-sm" id="formFileSm" type="file" name="imagen" >
+				  </div>
+			      <div class="formularioAerolinea" id="formularioOrganizador">
+			      	  <label for="descripcion" class="altaUsuLetra">Descripcion:</label>
+					  <input type="text" class="form-control" id="descripcion" aria-describedby="emailHelp" name="descripcion">   
+					  <label for="paginaWeb" class="altaUsuLetra">pagina web:</label>
+				  	  <input type="text" class="form-control" id="paginaWeb" aria-describedby="emailHelp" name="paginaWeb">
+				  	  <div class="valid-feedback">
+				        El campo no es obligatorio
+				    </div>
+			      </div>		
+				  <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-3">
+				 	 <button type="submit" class="btn btn-primary me-md-2 c2 btn-sm negrita fuente1" onclick="salir()" value="ingresarDatosUsuario">confirmar datos</button> 
+				  </div>
+				  <div class="col-6 align-self-center">
+						&nbsp
+			      </div>        
+     			</div>
+			</form>
+			</div>
+     	  </div>
+     </div>
+
+<script type="text/javascript"> 
+
+
+//Ejemplo de JavaScript inicial para deshabilitar el envío de formularios si hay campos no válidos
+(function () {
+'use strict'
+
+// Obtener todos los formularios a los que queremos aplicar estilos de validación de Bootstrap personalizados
+var forms = document.querySelectorAll('.needs-validation')
+
+
+})()
+
+
+	//formulario
+	const form = document.getElementById('formUsuario');
+	
+	form.addEventListener('submit', (event) => {
+
+		event.preventDefault();
+		const nickname 		= form.elements['nickname'].value;
+		const nombre   		= form.elements['nombre'].value;
+		const email    		= form.elements['email'].value;
+		const contrasenia	= form.elements['contra'].value;
+		const contraseniab  = form.elements['contrabis'].value;
+
+    	var asistente = document.getElementById("formularioAsistente");
+    	var organizador = document.getElementById("formularioOrganizador");
+    	
+    	if(asistente.style.display === "inline"){
+    		//Asistente
+    		const apellido			= form.elements['apellido'].value;
+    		const fechaDeNacimiento = form.elements['fechaNacimiento'].value;
+
+    	}else{
+    		//Organizador
+    		const descripcion	= form.elements['descripcion'].value;
+    		const paginaWeb      = form.elements['paginaWeb'].value;
+    	}
+	   	
+		
+	});
+	function salir(){
+		window.location.href = 'index.html';
+	}
+
+	//Cargar por defecto ingreso de asistente
+	document.addEventListener('DOMContentLoaded',function(){
+		  mostrarAsistente();
+	});
+
+</script>
+
+<script src="../js/bootstrap.bundle.js"></script>
+</body>
+</html>

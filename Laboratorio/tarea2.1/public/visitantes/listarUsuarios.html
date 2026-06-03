@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Principal</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body>
+	<nav class="navbar border-bottom border-body c2">
+	  <div class="container-fluid">
+			<div class="col-4 text-light">
+			</div>
+			<div class="col-8 text-light text-end">
+				<a class="sinSubrayado text-light negrita" href="login.html"> Iniciar sesion</a>
+				|
+				<a class="sinSubrayado text-light negrita" href="altadeusuario.html">Registrarse</a>
+			</div>
+	  </div>
+	  <div class="container-fluid">
+		<div class="col-sm-3 text-light">
+			<h2><a class="sinSubrayado text-center text-light negrita" href="index.html">Eventos Uy</a></h2>
+		</div>
+		<div class="col-6">
+		    <form class="d-flex" role="search">
+		      <input class="form-control me-2" type="search" placeholder="Buscar evento" aria-label="Search">
+		      <button class="btn btn-outline-light btn-sm" type="submit">Busqueda</button>
+		    </form>
+		</div>
+		<div class="col-3">
+		</div>
+	  </div>
+	</nav>
+	<div class="container-fluid text-center mt-3 mx-auto ">    
+		<div class="row">
+			<div class="col-10 col-xl-2 col-lg-2 col-md-3 col-sm-3  mb-3 mx-auto" style="margin-left:1px; margin-right:1px;"> <!-- Inicio de Barra Lateral --->
+				<div class="row c2 cLetraRelleno text-center rt">
+					<h5 class="negrita mt-1">Categorías</h5>
+				</div>
+				<div class="row cLetra  rb fondo fuente1">
+					<div class="col-12"><a class="sinSubrayado" href="index2.html">Tecnología</a></div>
+					<div class="col-12"><a class="sinSubrayado" href="index2.html">Innovación</a></div>
+					<div class="col-12"><a class="sinSubrayado" href="index3.html">Deporte</a></div>
+				    <div class="col-12"><a class="sinSubrayado" href="index3.html">Salud</a></div>
+				</div>
+				<div class="row c2 cLetraRelleno text-center soloTituloLink rt mt-5">
+                    <h5 class="negrita mt-1">
+                       <a href="listarUsuarios.html" class="cLetraRelleno soloTituloLink sinSubrayado">Usuarios</a>
+                    </h5>
+                </div>	
+			</div><!-- Final de Barra Lateral --->
+			<div class="col-11 col-xl-9 col-lg-9 col-md-8 col-sm-9 mx-auto">
+	 			  <div class="row rt c2 cLetraRelleno text-start bordes mx-auto ">
+	       		 	<h5 class="negrita mt-1 ms-1">Usuarios:</h5>
+	       		  </div> 
+		    	  <div class="row text-start mt-4 mx-auto">
+			    	<div class="col-xl-3 col-lg-3 col-md-3 col-12 mb-1 mx-auto">
+						<a class="link " href="consultaDeAsistente.html">
+			    			<img src="../img/Usuarios/IMG-US01.jpg" class="rounded float-center img-fluid align-middle" alt="Imagen no disponible" width="200" height="200">
+						</a>
+					</div>
+			    	<div class="col-xl-9 col-lg-9 col-md-8 bordesDesc fondo rounded itembox ">
+			    		<h4 class="subt">Ana Torres</h4>
+			    		<p class="desc">  Asistente
+			    		<a class="link" href="consultaDeAsistente.html">ver informacion</a>
+			    	</div>
+				</div>
+				<div class="row text-start mt-4 mx-auto">
+			    	<div class="col-xl-3 col-lg-3 col-md-4 col-12 mb-1 mx-auto">
+						<a class="link" href="consultaDeOrganizador.html">
+			    			<img src="../img/Usuarios/IMG-US04.jpeg" class="rounded float-center img-fluid align-middle" alt="Imagen no disponible" width="200" height="200">
+						</a>
+					</div>
+			    	<div class="col-xl-9 col-lg-9 col-md-8 bordesDesc fondo rounded itembox ">
+			    		<h4 class="subt">MisEventos</h4>
+			    		<p class="desc">  Organizador
+			    		<a class="link" href="consultaDeOrganizador.html">ver informacion</a>
+			    	</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<script src="js/bootstrap.bundle.js"></script>
+	<script>
+		const slides=document.querySelector('.slides');
+		const slideCount=document.querySelectorAll('.slide').length;
+		const prev=document.querySelector('.prev');
+		const next=document.querySelector('.next');
+		const dotsContainer=document.querySelector('.dots');
+		let current=0;
+
+
+		for(let i=0;i<slideCount;i++){
+		const dot=document.createElement('button');
+		dot.classList.add('dot');
+		if(i===0)dot.classList.add('active');
+		dot.addEventListener('click',()=>goToSlide(i));
+		dotsContainer.appendChild(dot);
+		}
+		const dots=[...document.querySelectorAll('.dot')];
+
+
+		function update(){
+		slides.style.transform=`translateX(${-current*100}%)`;
+		dots.forEach((d,i)=>d.classList.toggle('active',i===current));
+		}
+		function goToSlide(n){current=(n+slideCount)%slideCount;update();}
+		prev.addEventListener('click',()=>goToSlide(current-1));
+		next.addEventListener('click',()=>goToSlide(current+1));
+		let timer=setInterval(()=>goToSlide(current+1),5000);
+		document.querySelector('.carousel').addEventListener('mouseenter',()=>clearInterval(timer));
+		document.querySelector('.carousel').addEventListener('mouseleave',()=>timer=setInterval(()=>goToSlide(current+1),5000));
+		</script>
+</body>
+</html>
+

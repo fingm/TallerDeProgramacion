@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Inicio de Sesión</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body>
+	<nav class="navbar border-bottom border-body c2">
+	  <div class="container-fluid">
+		<div class="col-sm-3 text-light">
+			<h2><a class="sinSubrayado text-light negrita" href="index.html">Eventos Uy</a></h2>
+		</div>
+		<div class="col-6">
+		    <form class="d-flex" role="search">
+		      <input class="form-control me-2" type="search" placeholder="Ciudad, Evento, Edición" aria-label="Search">
+		      <button class="btn btn-outline-light btn-sm" type="submit">Búsqueda</button>
+		    </form>
+		</div>
+		<div class="col-3">
+		</div>
+	  </div>
+	</nav>
+
+	<div class="container text-center mt-3">
+		<div class="row justify-content-center">
+			<div class="col col-lg-4 col-8 col-sm-7">
+				<form id="loginForm" class="needs-validation" novalidate>
+				  <div class="text-center c2 cLetraRelleno bordes rts">
+					<h5 class="negrita">Inicio de sesión</h5>
+				  </div>
+				  <div class="fondosuave rb bordes p-3">
+					  <div class="mb-3">
+					    <input type="text" class="form-control" id="nickname" placeholder="Nickname o Email" required>
+					    <div class="invalid-feedback">Ingrese su nickname o email.</div>
+					  </div>
+					  <div class="mb-3">
+					    <input type="password" class="form-control" id="contra" placeholder="Contraseña" required>
+					    <div class="invalid-feedback">Ingrese su contraseña.</div>
+					  </div>
+					  <div class="mb-3 text-end">
+					    <button type="submit" class="btn btn-primary c2 fuente1">Ingresar</button>
+					  </div>
+					  <div id="loginError" class="text-danger mt-2" style="display:none;"></div>
+				  </div>
+				</form>
+			</div>
+		</div>
+	</div>
+
+<script src="../js/bootstrap.bundle.js"></script>
+<script>
+  const usuarios = [
+    { nickname: "atorres", mail: "atorres@gmail.com", contra: "123.torres", rol: "Asistente" },
+    { nickname: "miseventos", mail: "contacto@miseventos.com", contra: "22miseventos", rol: "Organizador" }
+  ];
+
+  const form = document.getElementById("loginForm");
+  const loginError = document.getElementById("loginError");
+
+  form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (!form.checkValidity()) {
+      form.classList.add("was-validated");
+      return;
+    }
+
+    const nicknameOrMail = document.getElementById("nickname").value.trim();
+    const contra = document.getElementById("contra").value;
+
+    const usuarioValido = usuarios.find(u => 
+      (u.nickname === nicknameOrMail || u.mail === nicknameOrMail) && u.contra === contra
+    );
+
+    if (usuarioValido) {
+      loginError.style.display = "none";
+      if (usuarioValido.rol === "Asistente"){
+      	window.location.href = "../asistentes/index.html";
+      }
+      else if (usuarioValido.rol === "Organizador"){
+    		window.location.href = "../organizadores/index.html";
+      		}
+      		else window.location.href = "index.html";
+    } else {
+      loginError.textContent = "Usuario o contraseña incorrectos. Por favor, reintente.";
+      loginError.style.display = "block";
+    }
+  });
+</script>
+</body>
+</html>

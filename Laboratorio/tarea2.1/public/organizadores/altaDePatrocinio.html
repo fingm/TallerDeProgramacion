@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Principal</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body>
+	<nav class="navbar border-bottom border-body c2">
+	  <div class="container-fluid">
+	    <div class="col-sm-3 text-light d-flex align-items-center">
+	      <h2 class="m-0">
+	        <a class="sinSubrayado text-light negrita" href="index.html">Eventos Uy</a>
+	      </h2>
+	    </div>
+	    <div class="col-6">
+	      <form class="d-flex" role="search">
+	        <input class="form-control me-2" type="search" placeholder="Ciudad, Evento, Edición" aria-label="Search">
+	        <button class="btn btn-outline-light btn-sm" type="submit">Búsqueda</button>
+	      </form>
+	    </div>
+	    <div class="col-3 d-flex justify-content-end">
+	      <div class="btn-group">
+	        <a href="consultaDeOrganizador.html" class="d-flex align-items-center text-light barra text-decoration-none px-2">
+	          <img src="../img/Usuarios/IMG-US04.jpeg" class="rounded-circle img-fluid me-2" alt="Imagen no disponible" width="40" height="40">
+	          <span class="menu">Mis Eventos</span>
+	        </a>
+	        <button type="button" class="btn btn-sm btn-outline-light dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false">
+	        </button>
+	        <ul class="dropdown-menu dropdown-menu-end c2">
+	          <li><a class="dropdown-item text-light" href="modificarUsuarioOrganizador.html">Editar Perfil</a></li>
+	          <li><a class="dropdown-item text-light" href="../visitantes/index.html">Cerrar Sesión</a></li>
+	        </ul>
+	      </div>
+	    </div>
+	  </div>
+	</nav>
+	<div class="container mt-3 mb-3 text-center">
+	  <div class="row justify-content-md-center">
+	    <div class="col col-lg-6 fondosuave rt rb">
+	      <div class="row text-center c2 cLetraRelleno rts">
+	        <h5 class="negrita">Alta de Patrocinio</h5>
+	      </div>
+	
+	      <form id="formPat" class="needs-validation" novalidate>
+	        <div class="mb-3 text-start">
+	        <label for="evento" class="altaUsuLetra">Evento:</label>
+	          <select class="form-select" id="evento" name="evento" required>
+	            <option selected disabled value="">Seleccione un evento</option>
+	            <option value="1">Maraton de Montevideo 2024</option>
+	            <option value="2">Conferencia de Tecnologia</option>
+	          </select>
+             </div>
+             <div class="mb-3 text-start">
+            <label for="edicion" class="altaUsuLetra">Edición:</label>
+	          <select class="form-select" id="edicion" name="edicion" required>
+	            <option selected disabled value="">Seleccione una edición</option>
+	            <option value="1">Maraton de Montevideo 2022</option>
+	            <option value="2">Maraton de Montevideo 2024</option>
+	         </select>
+             </div>
+			 <div class="mb-3 text-start">
+            <label for="tiporeg" class="altaUsuLetra">Tipo de registro:</label>
+	          <select class="form-select" id="tiporeg" name="tiporeg" required>
+	            <option selected disabled value="">Seleccione el tipo de registro</option>
+	            <option value="1">Full</option>
+	            <option value="2">Estudiante</option>
+	         </select>
+             </div>
+             <div class="mb-3 text-start">
+            <label for="inst" class="altaUsuLetra">Institución:</label>
+	          <select class="form-select" id="inst" name="inst" required>
+	            <option selected disabled value="">Seleccione institución patrocinadora</option>
+	            <option value="1">Facultad de Ingeniería</option>
+	         </select>
+             </div>
+             <div class="mb-3 text-start">
+            <label for="nivel" class="altaUsuLetra">Nivel:</label>
+	          <select class="form-select" id="nivel" name="nivel" required>
+	            <option selected disabled value="">Seleccione nivel del patrocinio</option>
+	            <option value="1">Platino</option>
+	            <option value="2">Oro</option>
+	            <option value="3">Plata</option>
+	            <option value="4">Bronce</option>
+	         </select>
+             </div>
+
+	          <div class="mb-3 text-start">
+	          <label for="cantreg" class="altaUsuLetra">Cantidad de registros gratuitos:</label>
+	          <input type="number" class="form-control" id="cantreg" name="cantreg" min="0" required>
+	          <div class="invalid-feedback">Ingrese la cantidad de registros a otorgar</div>
+	          </div>	
+	          
+	           <div class="mb-3 text-start">	
+	          <label for="aporte" class="altaUsuLetra">Ingrese el aporte económico:</label>
+	          <input type="number" class="form-control" id="aporte" name="aporte" required>
+	          <div class="invalid-feedback">Ingrese el aporte</div>
+	          </div>
+	           <div class="mb-3 text-start">	
+	          <label for="codigo" class="altaUsuLetra">Ingrese el código de patrocinio:</label>
+	          <input type="text" class="form-control" id="codigo" name="codigo" required>
+	          <div class="invalid-feedback">Ingrese el aporte</div>
+	          </div>
+	         
+	        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-3">
+	          <button type="submit" class="btn btn-primary me-md-2 mb-2 c2 btn-sm negrita fuente1">Confirmar</button>
+	        </div>
+	       </form>
+	    </div>
+	  </div>
+	</div>
+	
+
+
+
+<script src="../js/bootstrap.bundle.js"></script>
+
+<script type="text/javascript"> 
+
+(function () {
+  'use strict'
+
+  // Fetch all the forms we want to apply custom Bootstrap validation styles to
+  var forms = document.querySelectorAll('.needs-validation')
+
+  // Loop over them and prevent submission
+  Array.prototype.slice.call(forms)
+    .forEach(function (form) {
+      form.addEventListener('submit', function (event) {
+        if (!form.checkValidity()) {
+          event.preventDefault()
+          event.stopPropagation()
+        }else{
+			event.preventDefault();
+			location.href = 'index.html';
+			
+		}
+
+        form.classList.add('was-validated')
+		
+      }, false)
+    })
+})()
+
+</script>
+</body>
+</html>
